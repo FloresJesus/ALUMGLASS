@@ -1,0 +1,52 @@
+# Entorno de desarrollo de AlumGlass: PostgreSQL + backend Django + frontend Next.js.
+# Uso: docker compose up --build
+# Cuidado: "docker compose down -v" borra el volumen pgdata (la base de datos).
+name: alumglass
+
+services:
+  db:
+    image: postgres:18.7-trixie
+    env_file: ./backend/.env
+    volumes:
+      # Desde PostgreSQL 18 la imagen usa /var/lib/postgresql (no .../data).
+      - pgdata:/var/lib/postgresql
+    ports:
+      # Solo para conectar un cliente (psql, DBeaver) desde la maquina local.
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    volumes:
+      # Bind mount: el codigo se edita en WSL y runserver recarga solo.
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      # Navegador -> backend por el puerto publicado.
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      # Servidor de Next (dentro de la red de compose) -> backend por nombre de servicio.
+      API_URL_INTERNAL: http://backend:8000/api
+    volumes:
+      - ./frontend:/app
+      # Volumen anonimo: conserva el node_modules instalado en la imagen.
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
