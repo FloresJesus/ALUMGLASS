@@ -1,4 +1,3 @@
-# Imagen de desarrollo del backend (Django runserver).
 FROM python:3.14.10-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
