@@ -18,7 +18,6 @@ from dotenv import load_dotenv
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# (en Docker las inyecta compose con env_file).
 load_dotenv(BASE_DIR / '.env')
 
 
@@ -45,7 +44,16 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'corsheaders',
+    'apps.usuarios',
+    'apps.catalogo',
+    'apps.solicitudes',
+    'apps.visitas',
+    'apps.cotizaciones',
+    'apps.pedidos',
+    'apps.notificaciones',
 ]
+
+AUTH_USER_MODEL = 'usuarios.Usuario'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -93,7 +101,6 @@ DATABASES = {
 }
 
 
-# CORS (django-cors-headers)
 
 CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS')
 
@@ -133,6 +140,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 
 # Email
