@@ -1,4 +1,3 @@
-# Imagen de desarrollo del frontend (next dev).
 FROM node:22.23.5-trixie-slim
 
 WORKDIR /app
