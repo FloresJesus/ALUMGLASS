@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Pencil, Plus, Trash, Upload, X } from "lucide-react";
 
 import ProductArt from "@/components/admin/ProductArt";
+import { useToast } from "@/components/admin/ToastProvider";
 import { ALUMINUM_HEX, CATEGORIES, PRODUCTS } from "@/lib/demo-data";
 import type { CategoryId, Product } from "@/lib/types";
 
@@ -30,6 +31,7 @@ export default function CatalogosView() {
   const [price, setPrice] = useState("900");
   const [tagline, setTagline] = useState("");
   const [error, setError] = useState("");
+  const toast = useToast();
 
   const activeCount = products.filter((product) => product.active).length;
 
@@ -85,12 +87,14 @@ export default function CatalogosView() {
     setProducts((list) =>
       list.map((product) => (product.id === id ? { ...product, basePrice: value } : product)),
     );
+    toast("Precio base actualizado");
   }
 
   function toggleActive(id: string, active: boolean) {
     setProducts((list) =>
       list.map((product) => (product.id === id ? { ...product, active } : product)),
     );
+    toast(active ? "Producto publicado nuevamente" : "Producto retirado del catálogo");
   }
 
   function saveProduct(event: FormEvent<HTMLFormElement>) {
@@ -132,6 +136,7 @@ export default function CatalogosView() {
       );
     }
 
+    toast(mode === "new" ? "Producto agregado al catálogo" : "Producto actualizado");
     closeModal();
   }
 
@@ -141,22 +146,11 @@ export default function CatalogosView() {
 
   return (
     <div className="space-y-6">
-      {/* ================= ENCABEZADO ================= */}
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              Modo demo
-            </span>
-            <span className="text-xs font-bold text-brand-gray">
-              {products.length} modelos · {activeCount} publicados
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-primary">
-            Catálogo de productos
-          </h1>
-        </div>
+      {/* ================= HERRAMIENTAS ================= */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-bold text-brand-gray">
+          {products.length} modelos · {activeCount} publicados
+        </p>
 
         <button
           type="button"
@@ -166,7 +160,7 @@ export default function CatalogosView() {
           <Plus size={16} />
           Nuevo producto
         </button>
-      </header>
+      </div>
 
       {/* ================= TABLA ================= */}
       <section className="overflow-hidden rounded-2xl border border-brand-border bg-surface shadow-sm">

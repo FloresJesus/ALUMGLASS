@@ -20,6 +20,7 @@ import {
 
 import ProductArt from "@/components/admin/ProductArt";
 import { StatusBadge, VisitStatusBadge } from "@/components/admin/StatusBadge";
+import { useToast } from "@/components/admin/ToastProvider";
 import {
   ALUMINUM_HEX,
   CATEGORIES,
@@ -57,6 +58,7 @@ export default function SolicitudesView({
   const [statusFilter, setStatusFilter] = useState<RequestStatus | "todas">("todas");
   const [selectedId, setSelectedId] = useState<string | null>(initialRequestId ?? null);
   const [replyText, setReplyText] = useState("");
+  const toast = useToast();
 
   const selected = requests.find((request) => request.id === selectedId) ?? null;
 
@@ -113,6 +115,7 @@ export default function SolicitudesView({
     setRequests((list) =>
       list.map((request) => (request.id === id ? { ...request, status } : request)),
     );
+    toast("Estado actualizado");
   }
 
   function updatePrice(id: string, raw: string) {
@@ -126,6 +129,7 @@ export default function SolicitudesView({
     if (!window.confirm("¿Eliminar esta solicitud? Esta acción no se puede deshacer.")) return;
     setRequests((list) => list.filter((request) => request.id !== id));
     closeRequest();
+    toast("Solicitud eliminada");
   }
 
   function sendReply(event: FormEvent<HTMLFormElement>) {
@@ -146,6 +150,7 @@ export default function SolicitudesView({
       ),
     );
     setReplyText("");
+    toast("Respuesta enviada al cliente");
   }
 
   const chipBase =
@@ -155,22 +160,11 @@ export default function SolicitudesView({
 
   return (
     <div className="space-y-6">
-      {/* ================= ENCABEZADO ================= */}
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              Modo demo
-            </span>
-            <span className="text-xs font-bold text-brand-gray">
-              {requests.length} solicitudes · {newCount} por cotizar
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-primary">
-            Solicitudes de clientes
-          </h1>
-        </div>
+      {/* ================= HERRAMIENTAS ================= */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-bold text-brand-gray">
+          {requests.length} solicitudes · {newCount} por cotizar
+        </p>
 
         <div className="relative w-full sm:w-72">
           <Search
@@ -186,7 +180,7 @@ export default function SolicitudesView({
             className="w-full rounded-xl border border-brand-border bg-surface py-2.5 pl-10 pr-3 text-sm text-primary placeholder:text-brand-gray focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
           />
         </div>
-      </header>
+      </div>
 
       {/* ================= FILTROS ================= */}
       <div className="flex flex-wrap gap-2">

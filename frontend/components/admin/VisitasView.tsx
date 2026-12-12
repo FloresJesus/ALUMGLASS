@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CalendarX, Check, CircleCheck, Eye, MapPin, Users, Wrench } from "lucide-react";
 
 import { VisitStatusBadge } from "@/components/admin/StatusBadge";
+import { useToast } from "@/components/admin/ToastProvider";
 import {
   SEED_REQUESTS,
   TECHNICIANS,
@@ -34,6 +35,7 @@ export default function VisitasView() {
   const [requests, setRequests] = useState<RequestItem[]>(SEED_REQUESTS);
   const [techDraft, setTechDraft] = useState<Record<string, string>>({});
   const [helperDraft, setHelperDraft] = useState<Record<string, string>>({});
+  const toast = useToast();
 
   const visitList = requests
     .filter((request) => !!request.visit)
@@ -55,32 +57,32 @@ export default function VisitasView() {
       helper: personFor(request, helperDraft, "helper", 1),
       status: "programada",
     });
+    toast("Visita asignada al equipo técnico");
+  }
+
+  function markDone(id: string) {
+    updateVisit(id, { status: "realizada" });
+    toast("Visita marcada como realizada");
+  }
+
+  function cancelVisit(id: string) {
+    updateVisit(id, { status: "cancelada" });
+    toast("Visita cancelada");
   }
 
   return (
     <div className="space-y-6">
-      {/* ================= ENCABEZADO ================= */}
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              Modo demo
-            </span>
-            <span className="text-xs font-bold text-brand-gray">
-              {visitList.length} visitas registradas · asigna técnico y ayudante
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-primary">
-            Visitas técnicas
-          </h1>
-        </div>
+      {/* ================= HERRAMIENTAS ================= */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-bold text-brand-gray">
+          {visitList.length} visitas registradas · asigna técnico y ayudante
+        </p>
 
         <span className="inline-flex items-center gap-2 rounded-full bg-brand-light px-3 py-1.5 text-[11px] font-bold text-brand-gray">
           <Users size={14} />
           Equipo de {TECHNICIANS.length} personas
         </span>
-      </header>
+      </div>
 
       {/* ================= AGENDA ================= */}
       <div className="grid gap-3">
@@ -171,7 +173,7 @@ export default function VisitasView() {
 
                   <button
                     type="button"
-                    onClick={() => updateVisit(request.id, { status: "realizada" })}
+                    onClick={() => markDone(request.id)}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                   >
                     <CircleCheck size={14} />
@@ -188,7 +190,7 @@ export default function VisitasView() {
 
                   <button
                     type="button"
-                    onClick={() => updateVisit(request.id, { status: "cancelada" })}
+                    onClick={() => cancelVisit(request.id)}
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                   >
                     <CalendarX size={14} />

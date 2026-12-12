@@ -2,7 +2,6 @@ import Link from "next/link";
 import { connection } from "next/server";
 import type { Metadata } from "next";
 import {
-  ArrowUpRight,
   CalendarDays,
   ChartColumn,
   ChevronRight,
@@ -51,14 +50,6 @@ export default async function DashboardPage() {
 
   const requests = SEED_REQUESTS;
   const now = new Date();
-
-  const today = new Intl.DateTimeFormat("es-BO", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "America/La_Paz",
-  }).format(now);
 
   const newCount = requests.filter((r) => r.status === "cotizacion").length;
   const fabricationCount = requests.filter((r) => r.status === "fabricacion").length;
@@ -145,44 +136,6 @@ export default async function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* ================= ENCABEZADO ================= */}
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-brand-border pb-5">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-700 ring-1 ring-amber-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-              Modo demo
-            </span>
-            <span className="text-xs font-bold text-brand-gray first-letter:uppercase">{today}</span>
-          </div>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-primary">
-            Resumen general
-          </h1>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/admin/solicitudes"
-            className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-surface px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-          >
-            <Inbox size={16} />
-            Solicitudes
-          </Link>
-          {newCount > 0 && (
-            <span className="rounded-full bg-sky-100 px-2.5 py-1 text-[11px] font-bold text-sky-700">
-              {newCount} nuevas
-            </span>
-          )}
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg border border-brand-border bg-surface px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-          >
-            <ArrowUpRight size={16} />
-            Ver sitio
-          </Link>
-        </div>
-      </header>
-
       {/* ================= INDICADORES ================= */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#0f2a44,#2998d8)] p-5 text-white shadow-sm">
