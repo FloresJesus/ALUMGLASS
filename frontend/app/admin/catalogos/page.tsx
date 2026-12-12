@@ -1,13 +1,11 @@
-export default function CatalogosPage() {
-  return (
-    <div>
-      <h1 className="text-2xl font-bold">
-        Catálogo
-      </h1>
+import type { Metadata } from "next";
 
-      <p className="text-gray-500">
-        Aquí se administrarán los productos del catálogo.
-      </p>
-    </div>
-  );
+import CatalogosView from "@/components/admin/CatalogosView";
+
+export const metadata: Metadata = {
+  title: "Catálogo · AlumGlass",
+};
+
+export default function CatalogosPage() {
+  return <CatalogosView />;
 }
