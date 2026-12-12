@@ -42,7 +42,7 @@ export default function Sidebar({
   const [collapsed, setCollapsed] = useState(false);
 
   const menuItems: MenuItem[] = [
-    { name: "Resumen", path: "/admin", icon: LayoutGrid },
+    { name: "Dashboard", path: "/admin", icon: LayoutGrid },
     { name: "Solicitudes", path: "/admin/solicitudes", icon: AppWindow },
     { name: "Catálogo", path: "/admin/catalogos", icon: BookImage },
     { name: "Visitas", path: "/admin/visitas", icon: Calendar },
