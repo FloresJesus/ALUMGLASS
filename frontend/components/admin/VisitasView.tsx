@@ -71,7 +71,7 @@ export default function VisitasView() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* ================= HERRAMIENTAS ================= */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-bold text-brand-gray">
@@ -93,7 +93,7 @@ export default function VisitasView() {
           return (
             <section
               key={request.id}
-              className="rounded-2xl border border-brand-border bg-surface p-5 shadow-sm"
+              className="rounded-2xl border border-brand-border bg-surface p-4 shadow-sm sm:p-5"
             >
               <div className="flex flex-wrap items-start gap-4">
                 <span className="grid w-14 shrink-0 place-items-center rounded-xl bg-sky-50 py-2 leading-tight text-sky-700">
@@ -122,7 +122,7 @@ export default function VisitasView() {
 
               {canEdit ? (
                 <div className="mt-4 flex flex-wrap items-end gap-2.5 border-t border-brand-border/70 pt-4">
-                  <label className="grid gap-1 text-xs font-bold text-primary">
+                  <label className="grid w-full gap-1 text-xs font-bold text-primary sm:w-auto">
                     Técnico
                     <select
                       value={personFor(request, techDraft, "technician", 0)}
@@ -132,7 +132,7 @@ export default function VisitasView() {
                           [request.id]: event.target.value,
                         }))
                       }
-                      className="min-w-44 rounded-lg border border-brand-border bg-surface px-2.5 py-2 text-xs font-semibold text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                      className="w-full rounded-lg border border-brand-border bg-surface px-2.5 py-2 text-xs font-semibold text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:min-w-44"
                     >
                       {TECHNICIANS.map((technician) => (
                         <option key={technician} value={technician}>
@@ -142,7 +142,7 @@ export default function VisitasView() {
                     </select>
                   </label>
 
-                  <label className="grid gap-1 text-xs font-bold text-primary">
+                  <label className="grid w-full gap-1 text-xs font-bold text-primary sm:w-auto">
                     Ayudante
                     <select
                       value={personFor(request, helperDraft, "helper", 1)}
@@ -152,7 +152,7 @@ export default function VisitasView() {
                           [request.id]: event.target.value,
                         }))
                       }
-                      className="min-w-44 rounded-lg border border-brand-border bg-surface px-2.5 py-2 text-xs font-semibold text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                      className="w-full rounded-lg border border-brand-border bg-surface px-2.5 py-2 text-xs font-semibold text-primary focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20 sm:min-w-44"
                     >
                       {TECHNICIANS.map((technician) => (
                         <option key={technician} value={technician}>
@@ -165,7 +165,7 @@ export default function VisitasView() {
                   <button
                     type="button"
                     onClick={() => assignVisit(request)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-bold text-white transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
                   >
                     <Check size={14} />
                     Guardar asignación
@@ -174,7 +174,7 @@ export default function VisitasView() {
                   <button
                     type="button"
                     onClick={() => markDone(request.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
                   >
                     <CircleCheck size={14} />
                     Marcar realizada
@@ -182,7 +182,7 @@ export default function VisitasView() {
 
                   <Link
                     href={`/admin/solicitudes?req=${request.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
                   >
                     <Eye size={14} />
                     Ver detalle
@@ -191,7 +191,7 @@ export default function VisitasView() {
                   <button
                     type="button"
                     onClick={() => cancelVisit(request.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold text-red-600 transition hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
                   >
                     <CalendarX size={14} />
                     Cancelar visita
@@ -207,7 +207,7 @@ export default function VisitasView() {
                   <span className="text-xs text-brand-gray">{fdate(visit.date)}</span>
                   <Link
                     href={`/admin/solicitudes?req=${request.id}`}
-                    className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                    className="ml-auto inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-bold text-primary transition hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
                   >
                     <Eye size={14} />
                     Ver detalle

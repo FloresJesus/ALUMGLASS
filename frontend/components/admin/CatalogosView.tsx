@@ -145,7 +145,7 @@ export default function CatalogosView() {
     "w-full rounded-lg border border-brand-border bg-surface px-3 py-2 text-sm text-primary placeholder:text-brand-gray focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* ================= HERRAMIENTAS ================= */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-bold text-brand-gray">
@@ -155,7 +155,7 @@ export default function CatalogosView() {
         <button
           type="button"
           onClick={openNew}
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-accent/25 transition hover:bg-[#1f7db5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-3.5 py-2.5 text-xs font-bold text-white shadow-lg shadow-accent/25 transition hover:bg-[#1f7db5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 sm:w-auto"
         >
           <Plus size={16} />
           Nuevo producto
@@ -287,7 +287,7 @@ export default function CatalogosView() {
 
           <form
             onSubmit={saveProduct}
-            className="relative z-10 w-full max-w-lg rounded-2xl border border-brand-border bg-surface p-5 shadow-2xl"
+            className="relative z-10 max-h-[calc(100vh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-brand-border bg-surface p-4 shadow-2xl sm:p-5"
           >
             <div className="flex items-start justify-between gap-3">
               <div>

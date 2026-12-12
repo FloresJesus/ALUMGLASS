@@ -135,10 +135,10 @@ export default async function DashboardPage() {
     "inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* ================= INDICADORES ================= */}
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#0f2a44,#2998d8)] p-5 text-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#0f2a44,#2998d8)] p-4 sm:p-5 text-white shadow-sm">
           <div className="flex items-center justify-between">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15">
               <Inbox size={18} />
@@ -151,7 +151,7 @@ export default async function DashboardPage() {
           <span className="text-xs font-semibold text-white/80">Solicitudes por cotizar</span>
         </div>
 
-        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#123a5c,#2f7fb8)] p-5 text-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#123a5c,#2f7fb8)] p-4 sm:p-5 text-white shadow-sm">
           <div className="flex items-center justify-between">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15">
               <Wrench size={18} />
@@ -163,7 +163,7 @@ export default async function DashboardPage() {
           <span className="text-xs font-semibold text-white/80">En fabricación</span>
         </div>
 
-        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#1e3a5f,#4f8cc9)] p-5 text-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#1e3a5f,#4f8cc9)] p-4 sm:p-5 text-white shadow-sm">
           <div className="flex items-center justify-between">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15">
               <CalendarDays size={18} />
@@ -173,7 +173,7 @@ export default async function DashboardPage() {
           <span className="text-xs font-semibold text-white/80">Visitas programadas</span>
         </div>
 
-        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#1f7db5,#66c2f0)] p-5 text-white shadow-sm">
+        <div className="overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#1f7db5,#66c2f0)] p-4 sm:p-5 text-white shadow-sm">
           <div className="flex items-center justify-between">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15">
               <ChartColumn size={18} />
@@ -188,7 +188,7 @@ export default async function DashboardPage() {
 
       {/* ================= GRÁFICOS ================= */}
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="rounded-2xl border border-brand-border bg-surface p-5 shadow-sm lg:col-span-2">
+        <section className="rounded-2xl border border-brand-border bg-surface p-4 sm:p-5 shadow-sm lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-primary">Solicitudes por semana</h2>
@@ -199,8 +199,9 @@ export default async function DashboardPage() {
             </span>
           </div>
 
-          <svg
-            className="mt-4 block h-auto w-full overflow-visible"
+          <div className="-mx-1 overflow-x-auto px-1">
+            <svg
+              className="mt-4 block h-auto w-full min-w-[480px] overflow-visible"
             viewBox="0 0 600 180"
             role="img"
             aria-label="Gráfico de solicitudes de las últimas seis semanas"
@@ -254,10 +255,11 @@ export default async function DashboardPage() {
                 </text>
               </g>
             ))}
-          </svg>
+            </svg>
+          </div>
         </section>
 
-        <section className="rounded-2xl border border-brand-border bg-surface p-5 shadow-sm">
+        <section className="rounded-2xl border border-brand-border bg-surface p-4 sm:p-5 shadow-sm">
           <h2 className="text-sm font-bold text-primary">Solicitudes por categoría</h2>
           <div
             className="relative mx-auto mt-4 grid h-[150px] w-[150px] place-items-center rounded-full"
@@ -288,7 +290,7 @@ export default async function DashboardPage() {
 
       {/* ================= SOLICITUDES RECIENTES ================= */}
       <section className="overflow-hidden rounded-2xl border border-brand-border bg-surface shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-3 p-5 pb-3">
+        <div className="flex flex-wrap items-start justify-between gap-3 p-4 sm:p-5 pb-3">
           <div>
             <h2 className="text-sm font-bold text-primary">Solicitudes recientes</h2>
             <p className="text-xs text-brand-gray">
@@ -368,7 +370,7 @@ export default async function DashboardPage() {
 
       {/* ================= VISITAS Y ACCIONES ================= */}
       <div className="grid items-start gap-4 lg:grid-cols-3">
-        <section className="rounded-2xl border border-brand-border bg-surface p-5 shadow-sm lg:col-span-2">
+        <section className="rounded-2xl border border-brand-border bg-surface p-4 sm:p-5 shadow-sm lg:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-sm font-bold text-primary">Próximas visitas técnicas</h2>
             <Link
@@ -413,7 +415,7 @@ export default async function DashboardPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl bg-primary p-5 text-white shadow-sm">
+        <section className="rounded-2xl bg-primary p-4 sm:p-5 text-white shadow-sm">
           <span className="inline-flex rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-sky-200">
             Acciones rápidas
           </span>

@@ -159,7 +159,7 @@ export default function SolicitudesView({
   const chipActive = "border-primary bg-primary text-white";
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* ================= HERRAMIENTAS ================= */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs font-bold text-brand-gray">
@@ -314,7 +314,7 @@ export default function SolicitudesView({
           />
 
           <aside className="relative z-10 flex h-full w-full max-w-md flex-col overflow-y-auto bg-background shadow-2xl">
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-brand-border bg-surface px-5 py-4">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-brand-border bg-surface px-4 py-4 sm:px-5">
               <div className="min-w-0">
                 <span className="text-[11px] font-semibold text-brand-gray">
                   {selected.code} · {fdate(selected.createdAt)}
@@ -352,7 +352,7 @@ export default function SolicitudesView({
               </div>
             </div>
 
-            <div className="grid gap-3 p-5">
+            <div className="grid gap-3 p-4 sm:p-5">
               {/* Precio */}
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-border bg-surface p-4">
                 <div>

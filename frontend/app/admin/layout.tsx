@@ -1,8 +1,6 @@
 import { connection } from "next/server";
 
-import Navbar from "@/components/admin/Navbar";
-import Sidebar from "@/components/admin/Sidebar";
-import { ToastProvider } from "@/components/admin/ToastProvider";
+import AdminShell from "@/components/admin/AdminShell";
 import { SEED_REQUESTS } from "@/lib/demo-data";
 
 // La barra superior muestra la fecha actual y los contadores del panel.
@@ -22,16 +20,8 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const newCount = SEED_REQUESTS.filter((request) => request.status === "cotizacion").length;
 
   return (
-    <ToastProvider>
-      <div className="flex min-h-screen bg-gray-100">
-        <Sidebar />
-
-        <div className="flex min-w-0 flex-1 flex-col">
-          <Navbar today={today} newCount={newCount} />
-
-          <main className="flex-1 p-6">{children}</main>
-        </div>
-      </div>
-    </ToastProvider>
+    <AdminShell today={today} newCount={newCount}>
+      {children}
+    </AdminShell>
   );
 }

@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Eye, Inbox, RefreshCw } from "lucide-react";
+import {
+  CalendarDays,
+  Eye,
+  Inbox,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  RefreshCw,
+} from "lucide-react";
 
 const TITLES: Record<string, string> = {
   "/admin": "Resumen general",
@@ -14,12 +22,19 @@ const TITLES: Record<string, string> = {
 type NavbarProps = {
   today: string;
   newCount?: number;
+  menuExpanded: boolean;
+  onToggleMenu: () => void;
 };
 
 /* =========================================================
    Barra superior del panel administrativo
    ========================================================= */
-export default function Navbar({ today, newCount = 0 }: NavbarProps) {
+export default function Navbar({
+  today,
+  newCount = 0,
+  menuExpanded,
+  onToggleMenu,
+}: NavbarProps) {
   const pathname = usePathname();
   const title = TITLES[pathname] ?? "Panel administrativo";
   const todayLabel = today.charAt(0).toUpperCase() + today.slice(1);
@@ -40,17 +55,35 @@ export default function Navbar({ today, newCount = 0 }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-brand-border bg-surface/95 backdrop-blur">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-gray">
-              <CalendarDays size={12} />
-              {todayLabel}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={onToggleMenu}
+            aria-label="Menú"
+            title="Menú"
+            className={`${iconButton} shrink-0`}
+          >
+            <span className="md:hidden">
+              <Menu size={18} />
             </span>
+            <span className="hidden md:inline-flex">
+              {menuExpanded ? <PanelLeftClose size={18} /> : <PanelLeftOpen size={18} />}
+            </span>
+          </button>
+
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-gray">
+                <CalendarDays size={12} />
+                {todayLabel}
+              </span>
+            </div>
+            <h1 className="mt-1 truncate text-lg font-bold tracking-tight text-primary sm:text-xl">
+              {title}
+            </h1>
           </div>
-          <h1 className="mt-1 truncate text-xl font-bold tracking-tight text-primary">
-            {title}
-          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
