@@ -59,7 +59,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`flex min-h-screen shrink-0 flex-col bg-primary text-white transition-[width] duration-300 ${
+      className={`sticky top-0 flex h-screen shrink-0 flex-col bg-primary text-white transition-[width] duration-300 ${
         collapsed ? "w-20" : "w-64"
       }`}
       aria-label="Panel de administración"
