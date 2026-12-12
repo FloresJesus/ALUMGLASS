@@ -1,23 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState, type ComponentType } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import type { ComponentType } from "react";
 import Image from "next/image";
 
 import { LayoutGrid, 
          LogOut,
-         Menu,
-         ChevronLeft,
          Calendar,
          BookImage,
          AppWindow } from "lucide-react";
 
 type SidebarProps = {
-  newCount?: number;
-  visitCount?: number;
-  onResetDemo?: () => void;
-  onLogout?: () => void;
+  collapsed?: boolean;
 };
 
 type IconProps = {
@@ -33,13 +28,9 @@ type MenuItem = {
 /* =========================================================
    Sidebar de administración
    ========================================================= */
-export default function Sidebar({
-  newCount = 0,
-  visitCount = 0,
-  onLogout,
-}: SidebarProps) {
+export default function Sidebar({ collapsed = false }: SidebarProps) {
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const router = useRouter();
 
   const menuItems: MenuItem[] = [
     { name: "Dashboard", path: "/admin", icon: LayoutGrid },
@@ -51,9 +42,6 @@ export default function Sidebar({
   const isActive = (path: string) =>
     path === "/admin" ? pathname === "/admin" : pathname.startsWith(path);
 
-  const countFor = (path: string) =>
-    path === "/admin/solicitudes" ? newCount : path === "/admin/visitas" ? visitCount : 0;
-
   const footerButton =
     "flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 py-2 text-xs font-semibold text-brand-border transition hover:border-white/30 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70";
 
@@ -64,36 +52,18 @@ export default function Sidebar({
       }`}
       aria-label="Panel de administración"
     >
-      {/* Herramientas + badge ADMIN */}
-      <div
-        className={`flex items-center px-4 pt-4 ${
-          collapsed ? "justify-center" : "justify-end"
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => setCollapsed((value) => !value)}
-          aria-expanded={!collapsed}
-          aria-label={collapsed ? "Abrir menú" : "Cerrar menú"}
-          title={collapsed ? "Abrir menú" : "Cerrar menú"}
-          className="grid h-9 w-9 place-items-center rounded-lg text-brand-border transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-        >
-          {collapsed ? <Menu size={18} /> : <ChevronLeft size={18} />}
-        </button>
-      </div>
-
       {/* Marca con logo-alumglass.jpg */}
       <div className={`mt-4 ${collapsed ? "px-3" : "px-4"}`}>
         <Link
           href="/"
           aria-label="AlumGlass — inicio"
           title="AlumGlass — inicio"
-          className={`block rounded-xl bg-surface shadow-sm ring-1 ring-white/10 transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
-            collapsed ? "mx-auto w-12 p-1.5" : "w-full p-2.5"
+          className={`grid place-items-center rounded-xl bg-surface shadow-sm ring-1 ring-white/10 transition hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 ${
+            collapsed ? "mx-auto h-12 w-12 p-0" : "w-full p-2.5"
           }`}
         >
           {collapsed ? (
-            <div></div>
+            <span className="text-sm font-black tracking-tight text-primary">AG</span>
           ) : (
             <Image
               src="/logo-alumglass.jpg"
@@ -116,7 +86,6 @@ export default function Sidebar({
       >
         {menuItems.map((item) => {
           const active = isActive(item.path);
-          const count = countFor(item.path);
           const Icon = item.icon;
 
           return (
@@ -136,16 +105,6 @@ export default function Sidebar({
               <Icon size={18} />
 
               {!collapsed && <span className="flex-1 truncate">{item.name}</span>}
-
-              {!collapsed && count > 0 && (
-                <span
-                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                    active ? "bg-white/20 text-white" : "bg-white/15 text-white"
-                  }`}
-                >
-                  {count}
-                </span>
-              )}
             </Link>
           );
         })}
@@ -169,7 +128,7 @@ export default function Sidebar({
 
           <button
             type="button"
-            onClick={onLogout}
+            onClick={() => router.push("/")}
             title="Cerrar sesión"
             aria-label="Cerrar sesión"
             className={`${footerButton} ${collapsed ? "w-9 px-0" : "px-3"}`}
