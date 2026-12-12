@@ -362,6 +362,8 @@ export const SEED_REQUESTS: RequestItem[] = [
   },
 ];
 
+export const TECHNICIANS = ["Ramiro Quispe", "Andrea Soliz", "Luis Mamani", "Jhoana Rojas"];
+
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
   ventanas: "#0F2A44",
   puertas: "#2998D8",
