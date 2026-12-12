@@ -1,4 +1,4 @@
-import type { Category, CategoryId, RequestItem, RequestStatus } from "./types";
+import type { Category, CategoryId, Product, RequestItem, RequestStatus } from "./types";
 
 /* =========================================================
    Datos de demostración del panel administrativo.
@@ -36,6 +36,129 @@ export const CATEGORIES: Category[] = [
     name: "Muebles",
     singular: "Mueble",
     blurb: "Alacenas, baños y soluciones en aluminio y vidrio.",
+  },
+];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "v1",
+    name: "Ventana corrediza Serie 20",
+    category: "ventanas",
+    tagline: "La favorita para dormitorios y living",
+    basePrice: 890,
+    reviews: 128,
+    active: true,
+    colors: ["Blanco", "Negro mate", "Grafito", "Natural", "Bronce"],
+  },
+  {
+    id: "v2",
+    name: "Ventana oscilobatiente Eurovent",
+    category: "ventanas",
+    tagline: "Ventilación controlada y cierre hermético",
+    basePrice: 1240,
+    reviews: 64,
+    active: true,
+    colors: ["Blanco", "Negro mate", "Grafito", "Champaña"],
+  },
+  {
+    id: "v3",
+    name: "Ventana fija panorámica",
+    category: "ventanas",
+    tagline: "Un cuadro de luz para tu ambiente",
+    basePrice: 690,
+    reviews: 41,
+    active: true,
+    colors: ["Negro mate", "Grafito", "Natural"],
+  },
+  {
+    id: "p1",
+    name: "Puerta batiente de vidrio templado",
+    category: "puertas",
+    tagline: "Entradas con presencia y seguridad",
+    basePrice: 1560,
+    reviews: 87,
+    active: true,
+    colors: ["Negro mate", "Grafito", "Natural", "Bronce"],
+  },
+  {
+    id: "p2",
+    name: "Puerta corrediza de aluminio",
+    category: "puertas",
+    tagline: "Ahorra espacio sin perder luz",
+    basePrice: 1320,
+    reviews: 53,
+    active: true,
+    colors: ["Blanco", "Negro mate", "Grafito", "Natural"],
+  },
+  {
+    id: "p3",
+    name: "Puerta de baño esmerilada",
+    category: "puertas",
+    tagline: "Privacidad con acabado limpio",
+    basePrice: 840,
+    reviews: 32,
+    active: true,
+    colors: ["Blanco", "Natural", "Grafito"],
+  },
+  {
+    id: "m1",
+    name: "Mostrador recepción Línea Norte",
+    category: "mostradores",
+    tagline: "La primera impresión de tu negocio",
+    basePrice: 2480,
+    reviews: 46,
+    active: true,
+    colors: ["Negro mate", "Grafito", "Blanco", "Champaña"],
+  },
+  {
+    id: "m2",
+    name: "Mostrador vitrina con iluminación",
+    category: "mostradores",
+    tagline: "Exhibe y atiende en un solo mueble",
+    basePrice: 3150,
+    reviews: 21,
+    active: true,
+    colors: ["Negro mate", "Grafito", "Champaña"],
+  },
+  {
+    id: "e1",
+    name: "Expositor vertical 4 repisas",
+    category: "expositores",
+    tagline: "Ordena y destaca tu mercadería",
+    basePrice: 1980,
+    reviews: 58,
+    active: true,
+    colors: ["Blanco", "Negro mate", "Grafito", "Natural"],
+  },
+  {
+    id: "e2",
+    name: "Vitrina de mesa",
+    category: "expositores",
+    tagline: "Pequeña, luminosa y segura",
+    basePrice: 1140,
+    reviews: 26,
+    active: true,
+    colors: ["Natural", "Negro mate", "Champaña"],
+  },
+  {
+    id: "f1",
+    name: "Mueble de baño suspendido",
+    category: "muebles",
+    tagline: "Aluminio que resiste la humedad",
+    basePrice: 1390,
+    reviews: 37,
+    active: true,
+    colors: ["Blanco", "Natural", "Negro mate", "Grafito"],
+  },
+  {
+    id: "f2",
+    name: "Alacena de aluminio y vidrio",
+    category: "muebles",
+    tagline: "Cocina ordenada, estilo industrial",
+    basePrice: 2070,
+    reviews: 18,
+    active: true,
+    colors: ["Negro mate", "Grafito", "Natural", "Champaña"],
   },
 ];
 
@@ -238,6 +361,8 @@ export const SEED_REQUESTS: RequestItem[] = [
     messages: [{ from: "taller", text: "La estructura ya está armada, seguimos con la vitrina.", at: "2026-11-22 10:10" }],
   },
 ];
+
+export const TECHNICIANS = ["Ramiro Quispe", "Andrea Soliz", "Luis Mamani", "Jhoana Rojas"];
 
 export const CATEGORY_COLORS: Record<CategoryId, string> = {
   ventanas: "#0F2A44",

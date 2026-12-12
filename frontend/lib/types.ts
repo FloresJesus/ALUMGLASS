@@ -26,6 +26,17 @@ export interface Category {
   blurb: string;
 }
 
+export interface Product {
+  id: string;
+  name: string;
+  category: CategoryId;
+  tagline: string;
+  basePrice: number;
+  reviews: number;
+  active: boolean;
+  colors: string[];
+}
+
 export interface Visit {
   date: string;
   time: string;
