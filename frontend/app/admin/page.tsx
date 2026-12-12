@@ -12,12 +12,12 @@ import {
 } from "lucide-react";
 
 import ProductArt from "@/components/admin/ProductArt";
+import { StatusBadge } from "@/components/admin/StatusBadge";
 import {
   ALUMINUM_HEX,
   CATEGORIES,
   CATEGORY_COLORS,
   SEED_REQUESTS,
-  STATUS_META,
   dayOfMonth,
   fdate,
   monthShort,
@@ -32,14 +32,6 @@ export const metadata: Metadata = {
 // El resumen usa la fecha actual y estadísticas por semana,
 // por eso la ruta se renderiza en cada petición.
 export const instant = false;
-
-const TONE_CLASSES: Record<string, string> = {
-  warn: "bg-amber-100 text-amber-700",
-  glass: "bg-sky-100 text-sky-700",
-  copper: "bg-blue-100 text-blue-700",
-  ok: "bg-emerald-100 text-emerald-700",
-  danger: "bg-red-100 text-red-700",
-};
 
 function frameFor(request: RequestItem): string {
   return ALUMINUM_HEX[String(request.config.color ?? "")] ?? "#22282D";
@@ -372,7 +364,6 @@ export default async function DashboardPage() {
             </thead>
             <tbody>
               {recent.map((request) => {
-                const status = STATUS_META[request.status];
                 return (
                   <tr
                     key={request.id}
@@ -404,15 +395,11 @@ export default async function DashboardPage() {
                       {money(request.price)}
                     </td>
                     <td className="px-4 py-3">
-                      <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${TONE_CLASSES[status.tone]}`}
-                      >
-                        {status.label}
-                      </span>
+                      <StatusBadge status={request.status} />
                     </td>
                     <td className="px-5 py-3 text-right">
                       <Link
-                        href="/admin/solicitudes"
+                        href={`/admin/solicitudes?req=${request.id}`}
                         className="inline-flex rounded-lg px-2.5 py-1.5 text-xs font-bold text-accent transition hover:bg-sky-50"
                       >
                         Revisar

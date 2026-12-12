@@ -1,13 +1,20 @@
-export default function SolicitudesPage() {
-  return (
-    <div>
-      <h1 className="text-2xl font-bold">
-        Solicitudes
-      </h1>
+import type { Metadata } from "next";
 
-      <p className="text-gray-500">
-        Aquí se gestionarán las solicitudes de los clientes.
-      </p>
-    </div>
-  );
+import SolicitudesView from "@/components/admin/SolicitudesView";
+
+export const metadata: Metadata = {
+  title: "Solicitudes · AlumGlass",
+};
+
+// El detalle se puede abrir desde un enlace con ?req=<id>,
+// por eso la ruta se renderiza en cada petición.
+export const instant = false;
+
+export default async function SolicitudesPage({
+  searchParams,
+}: PageProps<"/admin/solicitudes">) {
+  const { req } = await searchParams;
+  const initialRequestId = typeof req === "string" ? req : undefined;
+
+  return <SolicitudesView initialRequestId={initialRequestId} />;
 }
