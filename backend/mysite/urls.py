@@ -17,8 +17,18 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path, re_path
+
+from apps.solicitudes.views import croquis_privado
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('api/', include('apps.usuarios.urls')),
+    path('api/', include('apps.catalogo.urls')),
+    path('api/', include('apps.solicitudes.urls')),
+    path('api/', include('apps.visitas.urls')),
+    path('api/', include('apps.cotizaciones.urls')),
+    path('api/', include('apps.pedidos.urls')),
+    path('api/', include('apps.notificaciones.urls')),
+    re_path(r'^media/croquis/', croquis_privado),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -1,11 +1,17 @@
 from django.contrib import admin
 
-from .models import Categoria, OpcionPersonalizacion, Producto
+from .models import Categoria, FotografiaProducto, OpcionPersonalizacion, Producto
 
 
 @admin.register(Categoria)
 class CategoriaAdmin(admin.ModelAdmin):
-    list_display = ["nombre"]
+    list_display = ["nombre", "requiere_visita"]
+    list_filter = ["requiere_visita"]
+
+
+class FotografiaProductoInline(admin.TabularInline):
+    model = FotografiaProducto
+    extra = 0
 
 
 class OpcionPersonalizacionInline(admin.TabularInline):
@@ -19,4 +25,4 @@ class ProductoAdmin(admin.ModelAdmin):
     list_filter = ["categoria", "activo"]
     search_fields = ["nombre"]
     list_select_related = ["categoria"]
-    inlines = [OpcionPersonalizacionInline]
+    inlines = [FotografiaProductoInline, OpcionPersonalizacionInline]
