@@ -1,7 +1,7 @@
 FROM node:22.23.5-trixie-slim
 
 WORKDIR /app
-RUN chown node:node /app
+RUN mkdir -p /app/.next && chown node:node /app /app/.next
 
 USER node
 

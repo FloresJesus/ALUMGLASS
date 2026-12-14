@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================================
+     Paleta de marca AlumGlass
+     ========================================================= */
+  --color-brand-white: #ffffff;
+  --color-brand-light: #f4f7fa;
+  --color-brand-dark: #0f2a44;
+  --color-brand-blue: #2998d8;
+  --color-brand-gray: #64748b;
+  --color-brand-border: #cbd5e1;
+
+  /* =========================================================
+     Tokens semánticos (uso recomendado en la UI)
+     ========================================================= */
+  --color-background: #f4f7fa; /* Fondo general de la app */
+  --color-surface: #ffffff; /* Tarjetas, modales, inputs */
+  --color-primary: #0f2a44; /* Texto principal, header, sidebar */
+  --color-accent: #2998d8; /* Acciones, enlaces, estados activos */
+  --color-muted: #64748b; /* Texto secundario, iconos */
+  --color-border: #cbd5e1; /* Bordes y separadores */
+}
