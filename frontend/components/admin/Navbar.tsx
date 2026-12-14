@@ -23,7 +23,6 @@ const TITLES: Record<string, string> = {
 };
 
 type NavbarProps = {
-  today: string;
   newCount: number;
   menuExpanded: boolean;
   onToggleMenu: () => void;
@@ -33,7 +32,6 @@ type NavbarProps = {
    Barra superior del panel administrativo
    ========================================================= */
 export default function Navbar({
-  today,
   newCount,
   menuExpanded,
   onToggleMenu,
@@ -42,7 +40,16 @@ export default function Navbar({
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
   const title = TITLES[pathname] ?? "Panel administrativo";
-  const todayLabel = today.charAt(0).toUpperCase() + today.slice(1);
+  const todayLabel = (() => {
+    const formatted = new Intl.DateTimeFormat("es-BO", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "America/La_Paz",
+    }).format(new Date());
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  })();
 
   async function logout() {
     if (loggingOut) return;

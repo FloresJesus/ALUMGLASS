@@ -12,13 +12,12 @@ import type { Usuario } from "@/lib/api-types";
 
 type AdminShellProps = {
   children: ReactNode;
-  today: string;
 };
 
 /* =========================================================
    Estructura del panel: sidebar + navbar + contenido
    ========================================================= */
-export default function AdminShell({ children, today }: AdminShellProps) {
+export default function AdminShell({ children }: AdminShellProps) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [user, setUser] = useState<Usuario | null>(null);
@@ -162,7 +161,6 @@ export default function AdminShell({ children, today }: AdminShellProps) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <Navbar
-            today={today}
             newCount={newCount}
             menuExpanded={menuExpanded}
             onToggleMenu={toggleMenu}
