@@ -7,6 +7,8 @@ import Image from "next/image";
 
 import { LayoutGrid, LogOut, Calendar, BookImage, AppWindow, X } from "lucide-react";
 
+import { api } from "@/lib/api";
+
 type SidebarProps = {
   collapsed?: boolean;
   mobileOpen?: boolean;
@@ -54,9 +56,14 @@ export default function Sidebar({
     onCloseMobile?.();
   }
 
-  function logout() {
+  async function logout() {
     closeMobile();
-    router.push("/");
+    try {
+      await api.logout();
+    } catch {
+      // La sesión se cierra igualmente en el cliente.
+    }
+    router.push("/ingresar");
   }
 
   return (

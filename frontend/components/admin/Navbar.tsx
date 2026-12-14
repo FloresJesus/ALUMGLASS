@@ -1,16 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 import {
   CalendarDays,
   Eye,
   Inbox,
+  LogOut,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
-  RefreshCw,
 } from "lucide-react";
+
+import { api } from "@/lib/api";
 
 const TITLES: Record<string, string> = {
   "/admin": "Resumen general",
@@ -21,7 +24,7 @@ const TITLES: Record<string, string> = {
 
 type NavbarProps = {
   today: string;
-  newCount?: number;
+  newCount: number;
   menuExpanded: boolean;
   onToggleMenu: () => void;
 };
@@ -31,23 +34,26 @@ type NavbarProps = {
    ========================================================= */
 export default function Navbar({
   today,
-  newCount = 0,
+  newCount,
   menuExpanded,
   onToggleMenu,
 }: NavbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [loggingOut, setLoggingOut] = useState(false);
   const title = TITLES[pathname] ?? "Panel administrativo";
   const todayLabel = today.charAt(0).toUpperCase() + today.slice(1);
 
-  function resetDemo() {
-    if (
-      !window.confirm(
-        "¿Restablecer los datos de prueba? Se descartarán los cambios de esta sesión.",
-      )
-    ) {
-      return;
+  async function logout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await api.logout();
+    } catch {
+      // La sesión se cierra igualmente en el cliente.
+    } finally {
+      router.push("/ingresar");
     }
-    window.location.reload();
   }
 
   const iconButton =
@@ -74,7 +80,6 @@ export default function Navbar({
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-gray">
                 <CalendarDays size={12} />
                 {todayLabel}
@@ -113,12 +118,13 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={resetDemo}
-            title="Restablecer datos de prueba"
-            aria-label="Restablecer datos de prueba"
-            className={iconButton}
+            onClick={logout}
+            disabled={loggingOut}
+            title="Cerrar sesión"
+            aria-label="Cerrar sesión"
+            className={`${iconButton} disabled:cursor-not-allowed disabled:opacity-60`}
           >
-            <RefreshCw size={17} />
+            <LogOut size={17} />
           </button>
         </div>
       </div>
