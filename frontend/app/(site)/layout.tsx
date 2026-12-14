@@ -12,7 +12,6 @@ export const metadata: Metadata = {
   title: "AlumGlass · Ventanas, puertas y muebles de aluminio",
   description:
     "Ventanas, puertas, mostradores, expositores y muebles de aluminio y vidrio a medida. Cotiza desde casa y agenda tu medición en Cochabamba.",
-  icons: { icon: "/favicon-logo.png" },
 };
 
 // El sitio usa rutas dinámicas con parámetros y datos locales del navegador.

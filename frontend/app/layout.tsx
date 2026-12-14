@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "AlumGlass · Carpintería de aluminio y vidrio",
   description:
     "Ventanas, puertas, mostradores, expositores y muebles de aluminio y vidrio a medida en Cochabamba.",
+  icons: { icon: "/favicon-logo.png" },
 };
 
 export const viewport: Viewport = {
