@@ -144,7 +144,10 @@ class FotografiaView(APIView):
     def delete(self, request, pk, foto_id):
         producto = get_object_or_404(Producto, pk=pk)
         foto = get_object_or_404(producto.fotografias, pk=foto_id)
+        archivo = foto.archivo
         foto.delete()
+        if archivo:
+            archivo.delete(save=False)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

@@ -5,7 +5,7 @@ from django.conf import settings
 from django.db.models import Q
 from django.db.models.functions import TruncDate
 from django.http import FileResponse, Http404
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated, SAFE_METHODS
 from rest_framework.response import Response
@@ -44,7 +44,9 @@ class SolicitudesView(generics.ListCreateAPIView):
         filtro = FiltroSolicitudesSerializer(data=self.request.query_params.dict())
         filtro.is_valid(raise_exception=True)
         datos = filtro.validated_data
-        solicitudes = solicitudes_visibles(self.request.user).alias(
+        solicitudes = solicitudes_visibles(self.request.user).select_related(
+            "cliente__usuario", "producto__categoria",
+        ).alias(
             fecha_local=TruncDate("fecha_registro", tzinfo=ZoneInfo(settings.VISITAS_TIME_ZONE)),
         )
         for parametro, campo in (
@@ -68,7 +70,9 @@ class SolicitudView(generics.RetrieveAPIView):
     serializer_class = SolicitudSerializer
 
     def get_queryset(self):
-        return solicitudes_visibles(self.request.user).prefetch_related("opciones", "visitas")
+        return solicitudes_visibles(self.request.user).select_related(
+            "cliente__usuario", "producto__categoria",
+        ).prefetch_related("opciones", "visitas")
 
 
 class CroquisView(APIView):
@@ -78,6 +82,9 @@ class CroquisView(APIView):
         solicitud = get_object_or_404(solicitudes_visibles(request.user), pk=pk)
         if not solicitud.croquis:
             raise Http404
+        nombre = solicitud.croquis.name
+        if nombre.startswith(("http://", "https://", "ik:")):
+            return redirect(solicitud.croquis.url)
         try:
             archivo = solicitud.croquis.open("rb")
         except FileNotFoundError as error:

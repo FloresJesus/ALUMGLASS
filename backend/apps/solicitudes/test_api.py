@@ -76,7 +76,13 @@ class SolicitudesYVisitasAPITests(TestCase):
             self.solicitudes, {**datos, "opciones_ids": [self.opcion.pk, self.opcion.pk]}, format="json"
         )
         self.assertEqual(error_opcion.status_code, 400)
-        with TemporaryDirectory() as directorio, override_settings(MEDIA_ROOT=directorio):
+        with TemporaryDirectory() as directorio, override_settings(
+            MEDIA_ROOT=directorio,
+            STORAGES={
+                "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+                "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+            },
+        ):
             imagen = BytesIO()
             Image.new("RGB", (2, 2)).save(imagen, format="PNG")
             contenido = imagen.getvalue()

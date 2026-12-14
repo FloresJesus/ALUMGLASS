@@ -12,13 +12,24 @@ class VisitaSerializer(serializers.ModelSerializer):
     ayudante_id = serializers.IntegerField(read_only=True, allow_null=True)
     tecnico_nombre = serializers.CharField(source="tecnico.get_full_name", default=None)
     ayudante_nombre = serializers.CharField(source="ayudante.get_full_name", default=None)
+    cliente_id = serializers.IntegerField(source="solicitud.cliente_id", read_only=True)
+    cliente_nombre = serializers.SerializerMethodField()
+    producto_id = serializers.IntegerField(source="solicitud.producto_id", read_only=True)
+    producto_nombre = serializers.CharField(source="solicitud.producto.nombre", read_only=True)
+    solicitud_estado = serializers.CharField(source="solicitud.estado", read_only=True)
 
     class Meta:
         model = VisitaTecnica
         fields = (
-            "id", "solicitud_id", "tecnico_id", "tecnico_nombre", "ayudante_id", "ayudante_nombre",
-            "direccion_obra", "fecha", "horario", "estado", "ancho_real_cm", "alto_real_cm", "observaciones",
+            "id", "solicitud_id", "cliente_id", "cliente_nombre", "producto_id", "producto_nombre",
+            "solicitud_estado", "tecnico_id", "tecnico_nombre", "ayudante_id", "ayudante_nombre",
+            "direccion_obra", "fecha", "horario", "estado", "ancho_real_cm", "alto_real_cm",
+            "observaciones",
         )
+
+    def get_cliente_nombre(self, visita):
+        usuario = visita.solicitud.cliente.usuario
+        return usuario.get_full_name() or usuario.email
 
 
 class DisponibilidadSerializer(serializers.Serializer):

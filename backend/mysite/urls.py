@@ -17,11 +17,18 @@ Including another URLconf
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.http import JsonResponse
 from django.urls import include, path, re_path
 
 from apps.solicitudes.views import croquis_privado
 
+
+def health(request):
+    return JsonResponse({"status": "ok"})
+
+
 urlpatterns = [
+    path('health', health),
     path('admin/', admin.site.urls),
     path('api/', include('apps.usuarios.urls')),
     path('api/', include('apps.catalogo.urls')),
