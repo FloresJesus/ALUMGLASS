@@ -1,11 +1,18 @@
-import { GLASS_TINT } from "@/lib/demo-data";
-import type { CategoryId } from "@/lib/types";
-
 /* =========================================================
    Ilustración de producto por categoría (SVG).
    ========================================================= */
 
-const WALLS: Record<CategoryId, [string, string]> = {
+type ArtKind = "ventanas" | "puertas" | "mostradores" | "expositores" | "muebles";
+
+const GLASS_TINT: Record<string, { tint: string; opacity: number }> = {
+  Claro: { tint: "#A9D8F0", opacity: 0.55 },
+  Templado: { tint: "#8CCBEA", opacity: 0.6 },
+  Laminado: { tint: "#6FB8E0", opacity: 0.66 },
+  Esmerilado: { tint: "#D6E8F2", opacity: 0.9 },
+  Reflectivo: { tint: "#5FA6D4", opacity: 0.7 },
+};
+
+const WALLS: Record<ArtKind, [string, string]> = {
   ventanas: ["#E9F3FA", "#D3E5F2"],
   puertas: ["#F0F5FA", "#DDE8F2"],
   mostradores: ["#E9F2F8", "#D2E1EC"],
@@ -33,7 +40,7 @@ function mix(hex: string, target: string, weight: number): string {
 }
 
 type ProductArtProps = {
-  kind: CategoryId;
+  kind: ArtKind;
   frame?: string;
   glass?: string;
   className?: string;
