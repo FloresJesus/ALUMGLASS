@@ -4,6 +4,22 @@ from django.db import models
 from apps.solicitudes.models import SolicitudCotizacion
 
 
+class ConfiguracionVisitas(models.Model):
+    id = models.PositiveSmallIntegerField(primary_key=True, default=1, editable=False)
+    anticipacion_minima_horas = models.PositiveSmallIntegerField()
+    turnos_por_dia = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        verbose_name = "configuración de visitas"
+        verbose_name_plural = "configuración de visitas"
+        constraints = [
+            models.CheckConstraint(condition=models.Q(id=1), name="configuracion_visitas_unica"),
+        ]
+
+    def __str__(self) -> str:
+        return str(self._meta.verbose_name)
+
+
 class VisitaTecnica(models.Model):
     class Estado(models.TextChoices):
         PENDIENTE_ASIGNACION = "pendiente_asignacion", "Pendiente de asignacion"

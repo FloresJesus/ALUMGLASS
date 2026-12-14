@@ -103,6 +103,10 @@ DATABASES = {
 
 
 CORS_ALLOWED_ORIGINS = env_list('CORS_ALLOWED_ORIGINS')
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # Password validation
@@ -130,6 +134,7 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
+VISITAS_TIME_ZONE = 'America/La_Paz'
 
 USE_I18N = True
 
@@ -153,3 +158,16 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+DEFAULT_FROM_EMAIL = os.environ.get('DJANGO_FROM_EMAIL', 'AlumGlass <avisos@example.invalid>')
+if smtp_host := os.environ.get('DJANGO_SMTP_HOST'):
+    MAILERS['default'] = {
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': smtp_host,
+            'port': int(os.environ.get('DJANGO_SMTP_PORT', '587')),
+            'username': os.environ.get('DJANGO_SMTP_USER', ''),
+            'password': os.environ.get('DJANGO_SMTP_PASSWORD', ''),
+            'use_tls': True,
+            'timeout': 10,
+        },
+    }

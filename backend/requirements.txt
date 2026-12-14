@@ -7,6 +7,7 @@ djangorestframework==3.18.3
 django-cors-headers==4.9.0
 psycopg[binary]==3.3.9
 python-dotenv==1.2.4
+Pillow==12.2.0
 tzdata==2026.6
 
 # Dependencias transitivas relevantes (instaladas automáticamente):
