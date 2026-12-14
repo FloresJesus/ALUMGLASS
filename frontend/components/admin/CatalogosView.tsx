@@ -9,6 +9,7 @@ import {
   type FocusEvent,
   type FormEvent,
 } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Archive,
@@ -519,9 +520,12 @@ export default function CatalogosView() {
                         <div className="flex items-center gap-2.5">
                           <span className="h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-brand-light">
                             {portada ? (
-                              <img
+                              <Image
                                 src={portada}
                                 alt={producto.nombre}
+                                width={40}
+                                height={40}
+                                unoptimized
                                 loading="lazy"
                                 className="h-full w-full object-cover"
                               />
@@ -783,9 +787,12 @@ export default function CatalogosView() {
                           key={fotografia.id}
                           className="group relative aspect-square overflow-hidden rounded-lg border border-brand-border bg-surface"
                         >
-                          <img
+                          <Image
                             src={fotografia.archivo}
                             alt={`Fotografía de ${detail.nombre}`}
+                            width={400}
+                            height={400}
+                            unoptimized
                             loading="lazy"
                             className="h-full w-full object-cover"
                           />
