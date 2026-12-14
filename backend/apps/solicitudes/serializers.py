@@ -49,8 +49,18 @@ class CrearSolicitudSerializer(serializers.Serializer):
 
 class SolicitudSerializer(serializers.ModelSerializer):
     cliente_id = serializers.IntegerField(read_only=True)
+    cliente_nombre = serializers.SerializerMethodField()
+    cliente_email = serializers.CharField(source="cliente.usuario.email", read_only=True)
+    cliente_telefono = serializers.CharField(source="cliente.usuario.telefono", read_only=True)
+    cliente_direccion = serializers.CharField(source="cliente.direccion", read_only=True)
     producto_id = serializers.IntegerField(read_only=True)
+    producto_nombre = serializers.CharField(source="producto.nombre", read_only=True)
+    categoria_nombre = serializers.CharField(source="producto.categoria.nombre", read_only=True)
+    requiere_visita = serializers.BooleanField(
+        source="producto.categoria.requiere_visita", read_only=True
+    )
     opciones_ids = serializers.PrimaryKeyRelatedField(source="opciones", many=True, read_only=True)
+    opciones_detalle = serializers.SerializerMethodField()
     visitas_ids = serializers.PrimaryKeyRelatedField(source="visitas", many=True, read_only=True)
     croquis = serializers.SerializerMethodField()
     medidas_completas = serializers.SerializerMethodField()
@@ -58,12 +68,27 @@ class SolicitudSerializer(serializers.ModelSerializer):
     class Meta:
         model = SolicitudCotizacion
         fields = (
-            "id", "cliente_id", "producto_id", "opciones_ids", "visitas_ids", "fecha_registro",
-            "ancho_cm", "alto_cm", "profundidad_cm", "croquis", "precio_estimado", "estado", "medidas_completas",
+            "id", "cliente_id", "cliente_nombre", "cliente_email", "cliente_telefono",
+            "cliente_direccion", "producto_id", "producto_nombre", "categoria_nombre",
+            "requiere_visita", "opciones_ids", "opciones_detalle", "visitas_ids",
+            "fecha_registro", "ancho_cm", "alto_cm", "profundidad_cm", "croquis",
+            "precio_estimado", "estado", "medidas_completas",
         )
+
+    def get_cliente_nombre(self, solicitud):
+        return solicitud.cliente.usuario.get_full_name() or solicitud.cliente.usuario.email
+
+    def get_opciones_detalle(self, solicitud):
+        return [
+            {"id": opcion.id, "tipo": opcion.tipo, "valor": opcion.valor}
+            for opcion in solicitud.opciones.all()
+        ]
 
     def get_croquis(self, solicitud):
         if solicitud.croquis:
+            nombre = solicitud.croquis.name
+            if nombre.startswith(("http://", "https://", "ik:")):
+                return solicitud.croquis.url
             return reverse("solicitudes:croquis", args=[solicitud.pk], request=self.context.get("request"))
         return None
 

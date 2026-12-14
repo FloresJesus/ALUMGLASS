@@ -34,7 +34,9 @@ class VisitaLecturaMixin:
     serializer_class = VisitaSerializer
 
     def get_queryset(self):
-        return visitas_visibles(self.request.user).select_related("tecnico", "ayudante")
+        return visitas_visibles(self.request.user).select_related(
+            "tecnico", "ayudante", "solicitud__cliente__usuario", "solicitud__producto",
+        )
 
 
 class VisitasView(VisitaLecturaMixin, generics.ListAPIView):

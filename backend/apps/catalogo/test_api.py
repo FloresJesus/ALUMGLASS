@@ -94,7 +94,13 @@ class CatalogoAPITests(TestCase):
         ruta_fotos = self.url + "fotos/"
         invalida = SimpleUploadedFile("dibujo.png", b"texto", content_type="image/png")
         self.assertEqual(self.admin.post(ruta_fotos, {"archivo": invalida}).status_code, 400)
-        with TemporaryDirectory() as media_root, override_settings(MEDIA_ROOT=media_root):
+        with TemporaryDirectory() as media_root, override_settings(
+            MEDIA_ROOT=media_root,
+            STORAGES={
+                "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+                "staticfiles": {"BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"},
+            },
+        ):
             contenido = BytesIO()
             Image.new("RGB", (2, 2)).save(contenido, format="PNG")
             archivo = SimpleUploadedFile("ventana.png", contenido.getvalue(), content_type="image/png")

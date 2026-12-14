@@ -11,14 +11,23 @@ class PedidoSerializer(serializers.ModelSerializer):
     cotizacion_id = serializers.IntegerField(read_only=True)
     solicitud_id = serializers.IntegerField(source="cotizacion.solicitud_id", read_only=True)
     producto_id = serializers.IntegerField(source="cotizacion.solicitud.producto_id", read_only=True)
+    producto_nombre = serializers.CharField(
+        source="cotizacion.solicitud.producto.nombre", read_only=True
+    )
     cliente_id = serializers.IntegerField(source="cotizacion.solicitud.cliente_id", read_only=True)
+    cliente_nombre = serializers.SerializerMethodField()
 
     class Meta:
         model = Pedido
         fields = (
-            "id", "cotizacion_id", "solicitud_id", "cliente_id", "producto_id",
-            "monto", "anticipo", "fecha_entrega_estimada", "fecha_registro", "estado",
+            "id", "cotizacion_id", "solicitud_id", "cliente_id", "cliente_nombre", "producto_id",
+            "producto_nombre", "monto", "anticipo", "fecha_entrega_estimada", "fecha_registro",
+            "estado",
         )
+
+    def get_cliente_nombre(self, pedido):
+        usuario = pedido.cotizacion.solicitud.cliente.usuario
+        return usuario.get_full_name() or usuario.email
 
 
 class RegistrarPedidoSerializer(serializers.Serializer):
