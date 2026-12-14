@@ -498,7 +498,7 @@ export default function CatalogosView() {
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left text-sm">
+            <table className="w-full min-w-225 text-left text-sm">
               <thead>
                 <tr className="border-b border-brand-border bg-brand-light text-[11px] uppercase tracking-wide text-brand-gray">
                   <th className="px-5 py-3 font-bold">Producto</th>
