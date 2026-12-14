@@ -7,7 +7,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
@@ -29,11 +29,13 @@ services:
   frontend:
     build: ./frontend
     environment:
-      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+      NEXT_PUBLIC_API_URL: /api
       API_URL_INTERNAL: http://backend:8000/api
+      BACKEND_ORIGIN: http://backend:8000
     volumes:
       - ./frontend:/app
-      - /app/node_modules
+      - frontend_node_modules:/app/node_modules
+      - frontend_next:/app/.next
     ports:
       - "3000:3000"
     depends_on:
@@ -41,3 +43,5 @@ services:
 
 volumes:
   pgdata:
+  frontend_node_modules:
+  frontend_next:
