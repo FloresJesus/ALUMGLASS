@@ -33,7 +33,7 @@ Todo el entorno de desarrollo (base de datos PostgreSQL, backend y frontend) cor
 
 | Servicio | Imagen | Puerto | Uso |
 | --- | --- | --- | --- |
-| `db` | `postgres:18.7-trixie` | `127.0.0.1:5432` | Base de datos PostgreSQL (volumen `pgdata`) |
+| `db` | `postgres:18.7-trixie` | `127.0.0.1:5433` | Base de datos PostgreSQL (volumen `pgdata`) |
 | `backend` | `python:3.14.10-slim-trixie` | `8000` | Django con `runserver` |
 | `frontend` | `node:22.23.5-trixie-slim` | `3000` | Next.js con `next dev` |
 
@@ -172,7 +172,8 @@ Dentro de un contenedor `localhost` es el propio contenedor: por eso Django se c
 | `docker compose logs -f backend` | Ver logs de un servicio |
 | `docker compose down` | Detener y borrar contenedores (conserva la BD) |
 | `docker compose down -v` | **Borra tambien el volumen `pgdata` (toda la BD)**: confirmar antes |
-| `docker compose exec db psql -U alumglass -d alumglass` | Consola de PostgreSQL |
+| `docker compose exec db psql -U alumglass -d alumglass` | Consola de PostgreSQL (dentro del contenedor) |
+| `psql -h 127.0.0.1 -p 5433 -U alumglass -d alumglass` | Conectar desde Windows (DBeaver, psql, etc.) |
 
 ### Backend (`docker compose exec backend ...`)
 
