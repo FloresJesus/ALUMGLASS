@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   CalendarDays,
   Eye,
@@ -23,6 +23,7 @@ const TITLES: Record<string, string> = {
 };
 
 type NavbarProps = {
+  today: ReactNode;
   newCount: number;
   menuExpanded: boolean;
   onToggleMenu: () => void;
@@ -32,6 +33,7 @@ type NavbarProps = {
    Barra superior del panel administrativo
    ========================================================= */
 export default function Navbar({
+  today,
   newCount,
   menuExpanded,
   onToggleMenu,
@@ -40,16 +42,6 @@ export default function Navbar({
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
   const title = TITLES[pathname] ?? "Panel administrativo";
-  const todayLabel = (() => {
-    const formatted = new Intl.DateTimeFormat("es-BO", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-      timeZone: "America/La_Paz",
-    }).format(new Date());
-    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
-  })();
 
   async function logout() {
     if (loggingOut) return;
@@ -89,7 +81,7 @@ export default function Navbar({
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-gray">
                 <CalendarDays size={12} />
-                {todayLabel}
+                {today}
               </span>
             </div>
             <h1 className="mt-1 truncate text-lg font-bold tracking-tight text-primary sm:text-xl">
